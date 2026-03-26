@@ -1,0 +1,29 @@
+{
+  "name": "NołDzik",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "context": "..",
+    "target": "dev"
+  },
+
+  "features": {
+    // https://github.com/devcontainers/features/blob/main/src/common-utils/devcontainer-feature.json
+    "ghcr.io/devcontainers/features/common-utils:2.5.7": {
+        "installZsh": false,
+        "configureZshAsDefaultShell": false,
+        "installOhMyZsh": false,
+        "installOhMyZshConfig": false,
+        "upgradePackages": false,
+        "username": "ubuntu",
+        "userUid": "automatic",
+        "userGid": "automatic",
+        "nonFreePackages": false,  // Debian only
+        "installSsl": true
+    }
+  },
+
+  "remoteUser": "ubuntu",
+  "updateRemoteUserUID": true,
+
+  "postCreateCommand": "npm -v && node -v && echo 'Hello from NołDzik!'"
+}
